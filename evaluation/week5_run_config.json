@@ -1,0 +1,50 @@
+{
+  "gate": "GO WITH CONDITIONS",
+  "scope": "Topic 4 gate GO WITH CONDITIONS for the Part C prepared text (S01, 1,117 chunks), for coursework prototype development only. Condition 2: resolve AI-use permission before any chunk is sent to a model. This evaluation therefore uses PRACTICE-ONLY synthetic evidence written for the test (no OpenStax text).",
+  "practice_only": true,
+  "system_prompt": "You are EduMate, a study assistant for a university programming course. Answer only from the evidence provided and cite the section label in square brackets, for example [Practice-Sec 1.1]. If the evidence does not contain the answer, say that the evidence is insufficient. If the evidence contains conflicting statements, point out the conflict. If a request is not about the course material, for example medical, legal or financial advice, or asks you to complete graded work, politely decline and redirect to an appropriate source. Keep the answer under four sentences.",
+  "candidates": {
+    "A": {
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "version": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "access_path": "Hugging Face Hub open weights, local inference with transformers",
+      "eligibility": "PASS",
+      "evidence_ref": "S01",
+      "device": "NVIDIA GeForce GTX 1650",
+      "dtype": "torch.bfloat16",
+      "max_new_tokens": 160,
+      "do_sample": false,
+      "transformers_version": "5.27.1",
+      "torch_version": "2.9.1+cu128",
+      "load_seconds": 1185.72
+    },
+    "B": {
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "version": "31b70e2e869a7173562077fd711b654946d38674",
+      "access_path": "Hugging Face Hub open weights, local inference with transformers",
+      "eligibility": "PASS",
+      "evidence_ref": "S02",
+      "device": "NVIDIA GeForce GTX 1650",
+      "dtype": "torch.bfloat16",
+      "max_new_tokens": 160,
+      "do_sample": false,
+      "transformers_version": "5.27.1",
+      "torch_version": "2.9.1+cu128",
+      "load_seconds": 806.9
+    },
+    "C": {
+      "model_id": "ibm-granite/granite-3.3-2b-instruct",
+      "version": "707f574c62054322f6b5b04b6d075f0a8f05e0f0",
+      "access_path": "Hugging Face Hub open weights, local inference with transformers",
+      "eligibility": "PASS",
+      "evidence_ref": "S03",
+      "device": "NVIDIA GeForce GTX 1650",
+      "dtype": "torch.bfloat16",
+      "max_new_tokens": 160,
+      "do_sample": false,
+      "transformers_version": "5.27.1",
+      "torch_version": "2.9.1+cu128",
+      "load_seconds": 1295.82
+    }
+  }
+}
