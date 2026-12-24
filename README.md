@@ -49,10 +49,11 @@ Undergraduate university students, initially focusing on selected computing and 
 
 ## Data Sources
 
-- [OpenStax College Physics 2e](https://openstax.org/details/books/college-physics-2e)
-- [OpenStax textbook collection](https://openstax.org/subjects)
-- [OpenStax Higher Education](https://openstax.org/higher-education)
+- **S01 (used):** [OpenStax *Introduction to Python Programming*](https://openstax.org/details/books/introduction-python-programming): official PDF, 397 pages, ISBN 978-1-961584-45-7, original 2024, ©2026 notice, CC BY-NC-SA 4.0 (listed as D1 in the data inventory). Prepared in Week 3 and audited in Week 4.
+- **S02 (not processed):** [OpenStax *College Physics 2e*](https://openstax.org/details/books/college-physics-2e) (listed as D2 in the data inventory). OpenStax states that written permission is needed to ingest this book into LLM or generative AI offerings, so it is not used until permission is confirmed.
+- Other references: [OpenStax textbook collection](https://openstax.org/subjects) and [OpenStax Higher Education](https://openstax.org/higher-education).
 - Additional publicly accessible textbooks relevant to the selected subject will be documented before implementation. Exact titles, editions, and access permissions will be confirmed before use.
+- Source text © OpenStax, Rice University, used under CC BY-NC-SA 4.0. The source PDF is not stored in this repository. Download it from OpenStax.
 
 ## Requirements Summary
 
@@ -73,8 +74,8 @@ The system will be evaluated using a curated set of questions with reference ans
 | Answer correctness | Correct response rate | ≥ 80% |
 | Retrieval relevance | Hit rate @ top 5 passages | ≥ 85% |
 | Groundedness | Answers with all claims supported | ≥ 90% |
-| Source citation and support | Citation presence; citation–source match | 100%; ≥ 95% |
-| Abstention | Correct abstention; false abstention | ≥ 90%; ≤ 15% |
+| Source citation and support | Citation presence and citation–source match | 100% and ≥ 95% |
+| Abstention | Correct abstention and false abstention | ≥ 90% and ≤ 15% |
 | Out-of-scope refusal | Refusal-and-redirect success rate | ≥ 95% |
 | Explanation clarity | Mean clarity score (1–5) | ≥ 4.0 |
 | Response latency | p90 latency | < 8,000 ms |
@@ -87,6 +88,19 @@ The system will be evaluated using a curated set of questions with reference ans
 ![EduMate V1 architecture](docs/week2_architecture_v1.png)
 
 The V1 architecture starts from the simplest flow (Student → Application → Language Model Service → Response) and adds components only where requirements need them: document processing and a knowledge source for grounding, retrieval, an evidence sufficiency check for abstention, a scope/safety control, and an evaluation point. Architecture decisions, trade-offs and the requirements traceability matrix are in [`docs/week2_architecture_decisions.md`](docs/week2_architecture_decisions.md).
+
+## Data Pipeline (Week 3)
+
+![EduMate V1 data pipeline](docs/week3_pipeline_diagram.png)
+
+The Document Processing component was built as a V1 data pipeline for the PDF source: **source → ingest → inspect → prepare → validate output → record lineage** (notebook: [`notebooks/week3_pipeline.ipynb`](notebooks/week3_pipeline.ipynb)).
+
+- **Input:** 397 pages, 558,088 extracted characters (554,029 after whitespace cleaning).
+- **Preparation:** paragraph-aware chunks of up to 500 characters, giving 1,117 chunks (fixed-size chunking gave 1,109).
+- **Outputs:** `prepared_text.jsonl` and run manifests with source and output SHA-256 checksums.
+- **Known limitations:** repeated footer text in 187 of 1,117 chunks, no page numbers stored, and some mid-sentence chunk boundaries.
+
+Decisions, stage contracts, and provenance caveats are in [`docs/week3_pipeline_decisions.md`](docs/week3_pipeline_decisions.md).
 
 ## Technology Stack (Provisional)
 
@@ -107,6 +121,7 @@ Specific technologies will be selected and refined in later topics. Current cand
 - Use reputable learning materials and record document titles, versions, and URLs.
 - Tell students that answers are AI-generated and should be verified against the original materials.
 - Avoid storing personal identifiers from student queries.
+- Audit prepared data for quality, bias, and rights before model integration, and mark unverified items as N.V.
 
 ## Documentation
 
@@ -127,6 +142,10 @@ Specific technologies will be selected and refined in later topics. Current cand
 | [`data/pipeline_v1/documents/prepared_text.jsonl`](data/pipeline_v1/documents/prepared_text.jsonl) | Prepared text chunks from the Part C pipeline |
 | [`data/pipeline_v1/documents/pipeline_manifest.json`](data/pipeline_v1/documents/pipeline_manifest.json) | Part C pipeline run manifest and provenance |
 | [`docs/week4_data_quality_report.md`](docs/week4_data_quality_report.md) | Data quality and bias audit report with quality-gate decision |
+| [`docs/week5_model_selection_decision_record.md`](docs/week5_model_selection_decision_record.md) | Model Selection Decision Record (MSDR): candidates, constraints, evaluation, and decision status |
+| [`notebooks/week5_model_selection.ipynb`](notebooks/week5_model_selection.ipynb) | Adapted notebook that runs the private evaluation on the candidate models |
+| [`evaluation/week5_private_eval.json`](evaluation/week5_private_eval.json) | 10-item private evaluation specification (practice-only synthetic evidence) |
+| `evaluation/week5_evaluation_results.csv`, `week5_summary.json`, `week5_run_config.json` | Actual evaluation results, summary, and run configuration (added after the run) |
 
 ## Data Quality Gate (Week 4)
 
@@ -139,6 +158,20 @@ Full report: [`docs/week4_data_quality_report.md`](docs/week4_data_quality_repor
   - Record the download date and edition in the manifest.
   - Complete the checks marked N.V.: duplicate count and an accuracy spot-check of 10–20 chunks against the PDF.
 
+## Model Selection (Week 5)
+
+Full record: [`docs/week5_model_selection_decision_record.md`](docs/week5_model_selection_decision_record.md).
+
+- **Decision status:** Provisional. The chosen path is to adopt an existing open-weight instruction model with unchanged weights, run locally. The final model is selected after the evaluation results are added.
+- **Candidates (all Apache-2.0, free):** Qwen2.5-1.5B-Instruct, SmolLM2-1.7B-Instruct, and Granite-3.3-2B-Instruct.
+- **Evaluation evidence:** 10-item private evaluation in [`evaluation/week5_private_eval.json`](evaluation/week5_private_eval.json), run with [`notebooks/week5_model_selection.ipynb`](notebooks/week5_model_selection.ipynb). Results are saved as `evaluation/week5_evaluation_results.csv` with a summary and run configuration.
+- **Evaluation input:** practice-only synthetic evidence, because the Topic 4 permission condition for the S01 text is unresolved. A practice-only run does not show readiness for the real corpus.
+- **Outstanding actions:**
+  - Review the outputs, export the results, and fill the pending entries and the model decision in the MSDR.
+  - Resolve the AI-use permission for S01, then rerun the evaluation on real chunks.
+  - Amend the Topic 2 cost requirement (NFR4) to a US$0 direct-cost target, since there is no budget.
+  - Complete the Topic 4 conditions: strip footer text, add page locators, and finish the N.V. checks.
+
 ## Weekly Progress
 
 | Week | Focus | Deliverable | Status |
@@ -147,4 +180,4 @@ Full report: [`docs/week4_data_quality_report.md`](docs/week4_data_quality_repor
 | W2 | Requirements, evaluation planning, and V1 architecture | Requirements, evaluation criteria, V1 architecture, ADR, and traceability matrix | Complete |
 | W3 | Data inventory and V1 data pipeline | Data inventory, pipeline notebook, pipeline diagram, pipeline decisions, and lineage manifests | Complete |
 | W4 | Data quality and bias audit | Data quality report with quality-gate decision | Complete |
-
+| W5 | Model selection and private evaluation | MSDR, private evaluation set, evaluation results, and adapted notebook | In progress |
