@@ -145,7 +145,8 @@ Specific technologies will be selected and refined in later topics. Current cand
 | [`docs/week5_model_selection_decision_record.md`](docs/week5_model_selection_decision_record.md) | Model Selection Decision Record (MSDR): candidates, constraints, evaluation, and decision status |
 | [`notebooks/week5_model_selection.ipynb`](notebooks/week5_model_selection.ipynb) | Adapted notebook that runs the private evaluation on the candidate models |
 | [`evaluation/week5_private_eval.json`](evaluation/week5_private_eval.json) | 10-item private evaluation specification (practice-only synthetic evidence) |
-| `evaluation/week5_evaluation_results.csv`, `week5_summary.json`, `week5_run_config.json` | Actual evaluation results, summary, and run configuration (added after the run) |
+| [`evaluation/week5_evaluation_results.csv`](evaluation/week5_evaluation_results.csv) | Item-level results for 3 models on 10 items (scores, latency, failure types, review notes) |
+| [`evaluation/week5_summary.json`](evaluation/week5_summary.json) and [`evaluation/week5_run_config.json`](evaluation/week5_run_config.json) | Summary metrics, and hardware, settings, and model commit hashes |
 
 ## Data Quality Gate (Week 4)
 
@@ -162,12 +163,19 @@ Full report: [`docs/week4_data_quality_report.md`](docs/week4_data_quality_repor
 
 Full record: [`docs/week5_model_selection_decision_record.md`](docs/week5_model_selection_decision_record.md).
 
-- **Decision status:** Provisional. The chosen path is to adopt an existing open-weight instruction model with unchanged weights, run locally. The final model is selected after the evaluation results are added.
-- **Candidates (all Apache-2.0, free):** Qwen2.5-1.5B-Instruct, SmolLM2-1.7B-Instruct, and Granite-3.3-2B-Instruct.
-- **Evaluation evidence:** 10-item private evaluation in [`evaluation/week5_private_eval.json`](evaluation/week5_private_eval.json), run with [`notebooks/week5_model_selection.ipynb`](notebooks/week5_model_selection.ipynb). Results are saved as `evaluation/week5_evaluation_results.csv` with a summary and run configuration.
+- **Decision status: Provisional, no candidate accepted.** Granite-3.3-2B-Instruct is the preferred candidate for further investigation only. It is the only model that met the quality threshold, but it failed the latency threshold on my machine.
+- **Evaluation evidence:** three open-weight models (all Apache-2.0, free) were run locally on 10 items using [`notebooks/week5_model_selection.ipynb`](notebooks/week5_model_selection.ipynb) and [`evaluation/week5_private_eval.json`](evaluation/week5_private_eval.json). Item-level results are in [`evaluation/week5_evaluation_results.csv`](evaluation/week5_evaluation_results.csv).
+
+| Candidate | Task success (10 items) | p90 latency | Mandatory criteria (at least 8 of 10, p90 at most 8 s) |
+|---|---|---|---|
+| A: Qwen2.5-1.5B-Instruct | 7 / 10 | 4.36 s | Fail (quality) |
+| B: SmolLM2-1.7B-Instruct | 3 / 10 | 2.70 s | Fail (quality) |
+| C: Granite-3.3-2B-Instruct | 10 / 10 | 31.89 s | Fail (latency) |
+
 - **Evaluation input:** practice-only synthetic evidence, because the Topic 4 permission condition for the S01 text is unresolved. A practice-only run does not show readiness for the real corpus.
 - **Outstanding actions:**
-  - Review the outputs, export the results, and fill the pending entries and the model decision in the MSDR.
+  - Rerun Granite with a quantised or half-precision setup, or on a GPU with more memory, and measure p90 latency again.
+  - Add Topic 6 controls (evidence check, scope control, structured output), then rerun A and C.
   - Resolve the AI-use permission for S01, then rerun the evaluation on real chunks.
   - Amend the Topic 2 cost requirement (NFR4) to a US$0 direct-cost target, since there is no budget.
   - Complete the Topic 4 conditions: strip footer text, add page locators, and finish the N.V. checks.
@@ -180,4 +188,4 @@ Full record: [`docs/week5_model_selection_decision_record.md`](docs/week5_model_
 | W2 | Requirements, evaluation planning, and V1 architecture | Requirements, evaluation criteria, V1 architecture, ADR, and traceability matrix | Complete |
 | W3 | Data inventory and V1 data pipeline | Data inventory, pipeline notebook, pipeline diagram, pipeline decisions, and lineage manifests | Complete |
 | W4 | Data quality and bias audit | Data quality report with quality-gate decision | Complete |
-| W5 | Model selection and private evaluation | MSDR, private evaluation set, evaluation results, and adapted notebook | In progress |
+| W5 | Model selection and private evaluation | MSDR (provisional decision), private evaluation set, evaluation results, and adapted notebook | Complete |
