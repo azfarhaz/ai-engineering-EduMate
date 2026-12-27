@@ -1,0 +1,31 @@
+{
+  "bundle_id": "integration-bundle-v1",
+  "owner": "Muhammad Haziem Azfar Bin Mohd Ransaimon (A24AI0057)",
+  "change_reason": "Initial Topic 6 integration of the Topic 5 baseline model",
+  "model": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "access_path": "Hugging Face open weights, local inference",
+    "msdr_status": "Provisional, no candidate accepted (Topic 5)"
+  },
+  "promoted_config": "V2",
+  "schema_version": "answer-schema-v1",
+  "controls_version": "controls-v1",
+  "gate": "GO WITH CONDITIONS",
+  "practice_only": true,
+  "hashes": {
+    "src/ai_service.py": "5642be8527746fd0ecb490389a14e32681007ff92f78859af4e13a8adb1fa7c6",
+    "config/integration_configs_v1.json": "28e59efd09edc8336c3f1c254ca2cac6a1882ff9c6ea1c4af58d7a3a9e694644",
+    "prompts/v1_basic.txt": "f011f8eca48d25e61208eab83574612b6d75169221c980a9daab86e8e29e2635",
+    "prompts/v2_explicit.txt": "a9268a96b4519c65a4b1a28433b61ae57e08bf7913e25c845ff22e5924cea359",
+    "prompts/v3_decomposed.txt": "bb81d143013a8b8b01eff4dc518095287103537a6d5223a11ff6d1fdb38ee003",
+    "evaluation/week5_private_eval.json": "94fda5eb049e0ef3fa3eba42d1148f02f731199933931e4c54b22b69898ddd9e"
+  },
+  "versions": {
+    "transformers": "5.27.1",
+    "torch": "2.9.1+cu128",
+    "numpy": "2.3.5"
+  },
+  "python": "3.11.0",
+  "created_utc": "2026-12-27T14:59:58Z"
+}

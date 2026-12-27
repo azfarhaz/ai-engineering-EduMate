@@ -1,0 +1,34 @@
+{
+  "version": "integration-configs-v1",
+  "fixed": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "access_path": "Hugging Face open weights, local inference with transformers (Topic 5 Route B)",
+    "max_new_tokens": 160,
+    "do_sample": false,
+    "dtype": "bfloat16",
+    "msdr_status": "Provisional. No candidate accepted in Topic 5. Qwen2.5-1.5B selected as integration baseline.",
+    "data_gate": "Topic 4 GO WITH CONDITIONS. Practice-only synthetic evidence. Real S01 chunks not permitted."
+  },
+  "configs": [
+    {
+      "id": "V1",
+      "name": "Basic",
+      "prompt_file": "prompts/v1_basic.txt",
+      "change_from_baseline": "Baseline: role, scope and insufficient-evidence rule."
+    },
+    {
+      "id": "V2",
+      "name": "Explicit scope and evidence rules",
+      "prompt_file": "prompts/v2_explicit.txt",
+      "change_from_baseline": "Adds allowed and prohibited topics, citation rules, conflict flag and status values."
+    },
+    {
+      "id": "V3",
+      "name": "Decomposed checks",
+      "prompt_file": "prompts/v3_decomposed.txt",
+      "change_from_baseline": "Adds ordered checks: scope, evidence, conflict, no guessing, format."
+    }
+  ],
+  "promoted_id": "V2"
+}
