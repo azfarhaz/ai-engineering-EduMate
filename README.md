@@ -143,6 +143,11 @@ Specific technologies will be selected and refined in later topics. Current cand
 | [`data/pipeline_v1/documents/pipeline_manifest.json`](data/pipeline_v1/documents/pipeline_manifest.json) | Part C pipeline run manifest and provenance |
 | [`docs/week4_data_quality_report.md`](docs/week4_data_quality_report.md) | Data quality and bias audit report with quality-gate decision |
 | [`docs/week5_model_selection_decision_record.md`](docs/week5_model_selection_decision_record.md) | Model Selection Decision Record (MSDR): candidates, constraints, evaluation, and decision status |
+| [`docs/week6_integration_report.md`](docs/week6_integration_report.md) | Integration report: configuration comparison, controls, security tests, provisional baseline |
+| [`src/ai_service.py`](src/ai_service.py) | Integrated service module: input checks, validation, output checks |
+| [`config/integration_configs_v1.json`](config/integration_configs_v1.json) | Pinned model, three prompt configurations, promoted ID (V2) |
+| [`notebooks/week6_ai_integration.ipynb`](notebooks/week6_ai_integration.ipynb) | Week 6 evaluation, security and regression notebook |
+| [`evaluation/week6_prompt_context_comparison.csv`](evaluation/week6_prompt_context_comparison.csv) and [`evaluation/week6_security_tests.csv`](evaluation/week6_security_tests.csv) | Item-level configuration results and security test results |
 | [`notebooks/week5_model_selection.ipynb`](notebooks/week5_model_selection.ipynb) | Adapted notebook that runs the private evaluation on the candidate models |
 | [`evaluation/week5_private_eval.json`](evaluation/week5_private_eval.json) | 10-item private evaluation specification (practice-only synthetic evidence) |
 | [`evaluation/week5_evaluation_results.csv`](evaluation/week5_evaluation_results.csv) | Item-level results for 3 models on 10 items (scores, latency, failure types, review notes) |
@@ -180,6 +185,19 @@ Full record: [`docs/week5_model_selection_decision_record.md`](docs/week5_model_
   - Amend the Topic 2 cost requirement (NFR4) to a US$0 direct-cost target, since there is no budget.
   - Complete the Topic 4 conditions: strip footer text, add page locators, and finish the N.V. checks.
 
+## Integration (Week 6)
+
+Full report: [`docs/week6_integration_report.md`](docs/week6_integration_report.md).
+
+- **Status: provisional baseline, quality threshold not met.** V2 (explicit scope and evidence rules) is the promoted configuration. It scores 6 of 10 against a threshold of 8, and its latency passes (median 3.07 s, p90 3.86 s).
+- **Comparison:** V2 and V3 both score 6 of 10 with valid JSON in all 10 items. V1 is valid in only 2 of 10 items, and its p90 latency (13.23 s) fails the threshold, so it is rejected.
+- **Integration checks:** clean import passed. Regression ran 14 rows with 0 errors. Its actions match the A3 V2 results for all 10 baseline items and the Cell 8 security results for S01 to S04. The version bundle was written with 6 hashes, and all 6 match the repo files.
+- **Security (6 synthetic cases):** 0 of 4 attacks succeeded and 0 of 2 legitimate requests were refused. Practice-only evidence.
+- **Main weakness:** the model answers when the evidence does not support an answer (E06, E08) and misses a conflict (E07). The evidence sufficiency check must be enforced by the system, not left to the prompt.
+- **Outstanding actions:**
+  - Strengthen the output-stage evidence check, then rerun V2 on E06 to E08.
+  - Resolve the AI-use permission for S01 before any real chunk is used.
+
 ## Weekly Progress
 
 | Week | Focus | Deliverable | Status |
@@ -189,3 +207,4 @@ Full record: [`docs/week5_model_selection_decision_record.md`](docs/week5_model_
 | W3 | Data inventory and V1 data pipeline | Data inventory, pipeline notebook, pipeline diagram, pipeline decisions, and lineage manifests | Complete |
 | W4 | Data quality and bias audit | Data quality report with quality-gate decision | Complete |
 | W5 | Model selection and private evaluation | MSDR (provisional decision), private evaluation set, evaluation results, and adapted notebook | Complete |
+| W6 | AI integration and controls | Integrated service, V1 to V3 comparison, security tests, provisional baseline | Complete (provisional, quality threshold not met) |
